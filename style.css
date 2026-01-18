@@ -1,0 +1,112 @@
+body {
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.game-container {
+  position: relative;
+  width: 400px;
+  height: 600px;
+  background-color: rgba(156, 148, 148, 0.24);
+  border: 2px solid #000;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+#basket {
+  position: absolute;
+  bottom: 20px;
+  width: 80px;
+  height: 80px;
+}
+
+.falling-object {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  transition: transform 0.2s;
+  font-size: 44px;
+  text-align: center;
+  line-height: 45px;
+}
+
+@keyframes caught {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5) rotate(180deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.caught {
+  animation: caught 0.5s forwards;
+}
+
+.scoreboard {
+  width: 400px;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+.game-over-modal {
+  background: linear-gradient(135deg, #ff6b6b, #eadf79, #7cf0d1);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  animation: popIn 0.5s ease-out;
+  text-align: center;
+}
+
+.game-over-modal h1,
+.game-over-modal h3 {
+  text-shadow: 2px 2px 5px #000;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
